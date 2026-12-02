@@ -1,0 +1,248 @@
+/* ===== CSE122 - EX08 | Cổng thông tin chuyên mục "Ai? Cái gì? Ở đâu? ..." ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px 12px 28px;
+    background-color: #dfe8f2;
+    color: #333;
+    font-family: Arial, Tahoma, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #a9c4e2;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    padding: 14px 22px 12px;
+    border-bottom: 2px solid #1668C1;
+    background-color: #fff;
+}
+
+.site-header h1 {
+    margin: 0;
+    color: #0b2a4a;
+    font-size: 22px;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- Bố cục 2 cột ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    padding: 14px 14px 22px;
+    background-color: #eef3f9;
+    border-right: 1px solid #cfdded;
+}
+
+.sidebar-title {
+    margin: 0 0 8px;
+    color: #7a8a9c;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.sidebar-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-menu li {
+    border-bottom: 1px solid #d7e2ef;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 7px 2px;
+    color: #1668C1;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a:focus {
+    color: #0b3f78;
+    background-color: #e2ecf8;
+}
+
+/* ---------- Nội dung chính ---------- */
+
+.content {
+    min-width: 0;
+    padding: 16px 18px 20px;
+}
+
+.category {
+    margin-bottom: 26px;
+}
+
+.category-title {
+    margin: 0 0 14px;
+    padding: 6px 12px;
+    background-color: #1668C1;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ---------- Bài viết ---------- */
+
+.post {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 4px 0 16px;
+    border-bottom: 1px solid #e4ebf3;
+}
+
+.post + .post {
+    padding-top: 14px;
+}
+
+.post-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.post-title {
+    margin: 0 0 6px;
+    color: #1668C1;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.post-text p {
+    margin: 0;
+    color: #444;
+    font-size: 13px;
+    text-align: justify;
+}
+
+.post-thumb {
+    flex: 0 0 140px;
+    width: 140px;
+    height: auto;
+    border: 1px solid #cfdded;
+}
+
+.category-intro {
+    margin: 0 0 10px;
+    color: #444;
+    font-size: 13px;
+}
+
+/* ---------- Về đầu trang ---------- */
+
+.back-top {
+    margin: 10px 0 0;
+    text-align: right;
+}
+
+.back-top a {
+    color: #1668C1;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-top a::before {
+    content: "\2191";
+    margin-right: 4px;
+}
+
+.back-top a:hover,
+.back-top a:focus {
+    text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    padding: 10px 22px;
+    border-top: 1px solid #cfdded;
+    background-color: #eef3f9;
+    color: #5d6b7a;
+    font-size: 12px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 10px 12px;
+        border-right: 0;
+        border-bottom: 1px solid #cfdded;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+    }
+
+    .sidebar-menu li {
+        border-bottom: 0;
+    }
+
+    .sidebar-menu a {
+        padding: 4px 8px;
+        border: 1px solid #cfdded;
+        background-color: #fff;
+        border-radius: 3px;
+        text-decoration: none;
+    }
+
+    .content {
+        padding: 14px 12px 18px;
+    }
+
+    .post {
+        flex-wrap: wrap;
+    }
+
+    .post-thumb {
+        flex: 0 0 140px;
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 440px) {
+    body {
+        padding: 10px 6px 18px;
+    }
+
+    .post-thumb {
+        flex-basis: 120px;
+        width: 120px;
+    }
+}
